@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ضروري للموبايل -->
+    <title>حاسبة الإيجار القديم</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 10px;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 15px;
+            margin: auto;
+            max-width: 480px; /* مناسب لشاشات الهواتف */
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        img {
+            max-width: 120px; /* أصغر قليلاً للموبايل */
+            width: 30%;
+            height: auto;
+        }
+        /* الجملة تحت اللوجو */
+        #mainHeading {
+            color: red;
+            font-size: 18px; /* حجم مناسب للموبايل */
+            margin-bottom: 20px;
+            line-height: 1.3em;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        /* الجمل الخاصة بالحقول المحسوبة */
+        #rent164Label, #sevenYearsRentLabel {
+            color: red;
+            font-size: 18px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            text-align: center; /* محاذاة الأرقام للمنتصف */
+            box-sizing: border-box;
+        }
+        input[readonly] {
+            background-color: #eee;
+        }
+        @media (min-width: 600px) {
+            /* على الشاشات الكبيرة نكبر الخطوط */
+            #mainHeading { font-size: 22px; }
+            label { font-size: 18px; }
+            input, select { font-size: 18px; }
+            #rent164Label, #sevenYearsRentLabel { font-size: 20px; }
+            img { max-width: 150px; width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- اللوجو -->
+        <img src="90.png" alt="لوجو">
+
+        <!-- الجملة تحت اللوجو -->
+        <h1 id="mainHeading">حاسبة الإيجار الجديد هدية من قناة "حسن أبو الحسن" وقناة "أخبار مصر الأن" على اليوتيوب</h1>
+
+        <!-- نوع المنطقة -->
+        <label for="areaType">نوع المنطقة</label>
+        <select id="areaType">
+            <option value="متميزة">متميزة</option>
+            <option value="متوسطة">متوسطة</option>
+            <option value="اقتصادية">اقتصادية</option>
+        </select>
+
+        <!-- القيمة الإيجارية الحالية -->
+        <label for="currentRent">القيمة الإيجارية الحالية</label>
+        <input type="number" id="currentRent" min="0">
+
+        <!-- القيمة الإيجارية وفقاً لقانون 164 لسنة 2005 -->
+        <label for="rent164" id="rent164Label">القيمة الإيجارية وفقاً لقانون 164 لسنة 2005</label>
+        <input type="number" id="rent164" readonly>
+
+        <!-- الإيجار في ديسمبر 2025 -->
+        <label for="dec2025">الإيجار في ديسمبر 2025</label>
+        <input type="number" id="dec2025" readonly>
+
+        <!-- الإيجار في يناير 2026 -->
+        <label for="jan2026">الإيجار في يناير 2026</label>
+        <input type="number" id="jan2026" readonly>
+
+        <!-- الإيجار في فبراير 2026 -->
+        <label for="feb2026">الإيجار في فبراير 2026</label>
+        <input type="number" id="feb2026" readonly>
+
+        <!-- الإيجار طوال مدة الـ 7 سنوات القادمة -->
+        <label for="sevenYearsRent" id="sevenYearsRentLabel">الإيجار طوال مدة الـ 7 سنوات القادمة</label>
+        <input type="number" id="sevenYearsRent" readonly>
+    </div>
+
+    <script>
+        const areaType = document.getElementById("areaType");
+        const currentRent = document.getElementById("currentRent");
+        const rent164 = document.getElementById("rent164");
+        const dec2025 = document.getElementById("dec2025");
+        const jan2026 = document.getElementById("jan2026");
+        const feb2026 = document.getElementById("feb2026");
+        const sevenYearsRent = document.getElementById("sevenYearsRent");
+
+        function calculateRent() {
+            const currentValue = parseInt(currentRent.value) || 0;
+            let newRent = 0;
+
+            // حساب القيمة الإيجارية وفقًا لنوع المنطقة
+            if (areaType.value === "متميزة") {
+                newRent = currentValue * 20;
+                if (newRent < 1000) newRent = 1000;
+            } else if (areaType.value === "متوسطة") {
+                newRent = currentValue * 10;
+                if (newRent < 400) newRent = 400;
+            } else if (areaType.value === "اقتصادية") {
+                newRent = currentValue * 10;
+                if (newRent < 250) newRent = 250;
+            }
+
+            // القيمة الإيجارية وفقًا لقانون 164
+            rent164.value = newRent;
+
+            // حساب الإيجارات حسب المعادلة الجديدة
+            const adjustedRent = 2 * newRent - 250;
+            dec2025.value = adjustedRent;
+            jan2026.value = adjustedRent;
+            feb2026.value = adjustedRent;
+
+            // الإيجار طوال مدة الـ 7 سنوات
+            sevenYearsRent.value = newRent;
+        }
+
+        // حدث تلقائي عند أي تغيير
+        areaType.addEventListener("change", calculateRent);
+        currentRent.addEventListener("input", calculateRent);
+    </script>
+</body>
+</html>
